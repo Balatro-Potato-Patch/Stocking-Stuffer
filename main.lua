@@ -935,6 +935,12 @@ StockingStuffer.WrappedPresent = SMODS.Consumable:extend({
                 return true
             end
         }))
+    end,
+    in_pool = function(self, args)
+        for _, v in pairs(G.P_CENTER_POOLS.stocking_present) do
+            if G.P_CENTERS[v.key] and G.P_CENTERS[v.key].developer == self.developer and SMODS.add_to_pool(v) and (not G.GAME.used_jokers[v.key] or SMODS.showman(v.key)) then return true end
+        end
+        return false
     end
 })
 
