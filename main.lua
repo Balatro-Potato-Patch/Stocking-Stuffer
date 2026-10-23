@@ -863,6 +863,7 @@ StockingStuffer.WrappedPresent = SMODS.Consumable:extend({
                                         G.P_CENTERS[v].developer == self.developer
                                 end
                             })
+                        if not key then key = 'Santa Claus_stocking_coal' end
                         discover_card(G.P_CENTERS[key])
                         gift = SMODS.add_card({ area = G.gift, set = 'stocking_present', key = key, bypass_discovery_center = true, bypass_discovery_ui = true })
                         return true
@@ -1076,7 +1077,7 @@ SMODS.Booster({
     end,
     draw_hand = false,
     create_card = function(self, card, i)
-        return create_card('stocking_wrapped_present', G.pack_cards, nil, nil, true, true, nil, "stocking_present")
+        return SMODS.create_card({set = 'stocking_wrapped_present', area = G.pack_cards, skip_materialize = true, soulable = true, key_append = "stocking_present"})
     end,
     no_collection = true,
     in_pool = function() return false end
