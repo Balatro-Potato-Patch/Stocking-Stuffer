@@ -195,6 +195,18 @@ func = (function() if eval_func(card) then if card and card.juice_up then card:j
 payload = '''
 func = (function() if eval_func(card) then if not first or first then card.ability.no_stocking = true; card:juice_up(0.1, 0.1) end;juice_card_until(card, eval_func, nil, 0.8) end; card.ability.no_stocking = nil; return true end)
 '''
+# Handy compat patch
+[[patches]]
+[patches.pattern]
+target = 'functions/common_events.lua'
+match_indent = true
+position = 'at'
+pattern = '''
+func = (function() if eval_func(card) then if card and card.juice_up then Handy.ARGS.allow_juice_up = true; card:juice_up(0.1, 0.1); Handy.ARGS.allow_juice_up = false; end;juice_card_until(card, eval_func, nil, 0.8) end return true end)
+'''
+payload = '''
+func = (function() if eval_func(card) then if not first or first then card.ability.no_stocking = true; Handy.ARGS.allow_juice_up = true; card:juice_up(0.1, 0.1); Handy.ARGS.allow_juice_up = false; end;juice_card_until(card, eval_func, nil, 0.8) end; card.ability.no_stocking = nil; return true end)
+'''
 
 # Fix glitched booster animation with disable_use_animation
 # Note: this patches code we patched earlier since we are likely 
